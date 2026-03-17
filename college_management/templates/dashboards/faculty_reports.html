@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Faculty Reports</h2>
+        <a href="{{ url_for('faculty_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+        <hr>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Uploaded Marks</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mark in marks %}
+                            <tr>
+                                <td>{{ mark.student.user.username }}</td>
+                                <td>{{ mark.subject }}</td>
+                                <td>{{ mark.marks_obtained }}/{{ mark.total_marks }} ({{ mark.grade }})</td>
+                                <td>
+                                    {% if mark.status == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">{{ mark.status }}</span>
+                                    {% elif mark.status == 'Approved' %}
+                                    <span class="badge bg-success">{{ mark.status }}</span>
+                                    {% else %}
+                                    <span class="badge bg-primary">{{ mark.status }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center">No marks uploaded.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h4>Uploaded Attendance</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for att in attendance %}
+                            <tr>
+                                <td>{{ att.date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ att.student.user.username }}</td>
+                                <td>{{ att.subject }}</td>
+                                <td>{{ att.status }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center">No attendance logged.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Student Dashboard: {{ student.user.username }}</h2>
+        <hr>
+        
+        <h4 class="mt-4">Notices & Alerts</h4>
+        <div class="list-group mb-5">
+            {% for comp in compliances %}
+                {% set notice = comp.notice %}
+                {% set bg_class = '' %}
+                {% set text_class = '' %}
+                {% if notice.urgency == 'High' %}
+                    {% set bg_class = 'list-group-item-danger' %}
+                    {% set text_class = 'notice-high' %}
+                {% elif notice.urgency == 'Medium' %}
+                    {% set bg_class = 'list-group-item-warning' %}
+                    {% set text_class = 'notice-medium' %}
+                {% else %}
+                    {% set bg_class = 'list-group-item-success' %}
+                    {% set text_class = 'notice-normal' %}
+                {% endif %}
+                
+                <div class="list-group-item {{ bg_class }} flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 {{ text_class }}">{{ notice.title }}</h5>
+                        <small>{{ notice.timestamp.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                    <p class="mb-1">{{ notice.content }}</p>
+                    <small>From: {{ notice.sender_role }} | Status: <strong>{{ comp.status }}</strong></small>
+                    
+                    {% if comp.status == 'Unread' %}
+                    <form method="POST" action="{{ url_for('acknowledge_notice', compliance_id=comp.id) }}" class="mt-2">
+                        <button type="submit" class="btn btn-sm btn-outline-dark">Acknowledge (Mark as Read)</button>
+                    </form>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="list-group-item">No notices found.</div>
+            {% endfor %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>My Marks</h4>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mark in marks %}
+                        <tr>
+                            <td>{{ mark.subject }}</td>
+                            <td>{{ mark.marks_obtained }} / {{ mark.total_marks }}</td>
+                            <td>{{ mark.grade or 'N/A' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center">No published marks.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-md-6">
+                <h4>My Attendance</h4>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for att in attendance %}
+                        <tr>
+                            <td>{{ att.date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ att.subject }}</td>
+                            <td>
+                                {% if att.status == 'Present' %}
+                                    <span class="text-success fw-bold">Present</span>
+                                {% else %}
+                                    <span class="text-danger fw-bold">Absent</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center">No attendance records.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

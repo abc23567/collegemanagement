@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>HOD Approvals</h2>
+        <a href="{{ url_for('hod_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+        <hr>
+        
+        <h4>Pending Marks</h4>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Uploader</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mark in marks %}
+                    <tr>
+                        <td>{{ mark.id }}</td>
+                        <td>{{ mark.student.user.username }}</td>
+                        <td>{{ mark.subject }}</td>
+                        <td>{{ mark.marks_obtained }} / {{ mark.total_marks }}</td>
+                        <td>{{ mark.uploader.username }}</td>
+                        <td>
+                            <form method="POST" class="d-inline">
+                                <input type="hidden" name="mark_id" value="{{ mark.id }}">
+                                <button type="submit" name="action" value="Approve" class="btn btn-sm btn-success">Approve</button>
+                                <button type="submit" name="action" value="Reject" class="btn btn-sm btn-danger">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No pending marks found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

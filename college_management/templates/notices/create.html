@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Publish Notices</h2>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+        <hr>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">Create New Notice</div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Content</label>
+                        <textarea name="content" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Urgency</label>
+                            <select name="urgency" class="form-select" required>
+                                <option value="Normal">Normal (Green)</option>
+                                <option value="Medium">Medium (Yellow)</option>
+                                <option value="High">High (Red/Blinking)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Target Department (Optional)</label>
+                            <select name="department" class="form-select">
+                                <option value="">All</option>
+                                <option value="CSE">CSE</option>
+                                <option value="ECE">ECE</option>
+                                <option value="MECH">MECH</option>
+                                <option value="EEE">EEE</option>
+                                <option value="CIVIL">CIVIL</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Target Year (Optional)</label>
+                            <select name="year" class="form-select">
+                                <option value="">All</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Target Section (Optional)</label>
+                            <input type="text" name="section" class="form-control" placeholder="All">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning text-dark font-weight-bold">Publish Notice</button>
+                </form>
+            </div>
+        </div>
+
+        <h4>My Published Notices</h4>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Title</th>
+                        <th>Urgency</th>
+                        <th>Target</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notice in notices %}
+                    <tr>
+                        <td>{{ notice.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ notice.title }}</td>
+                        <td>
+                            {% if notice.urgency == 'High' %}
+                                <span class="badge bg-danger p-2 notice-high">High</span>
+                            {% elif notice.urgency == 'Medium' %}
+                                <span class="badge bg-warning text-dark p-2">Medium</span>
+                            {% else %}
+                                <span class="badge bg-success p-2">Normal</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if notice.department %}{{ notice.department }} {% else %}All Depts{% endif %}
+                            {% if notice.year %}Yr:{{ notice.year }} {% endif %}
+                            {% if notice.section %}Sec:{{ notice.section }}{% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">You haven't published any notices yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

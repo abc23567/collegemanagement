@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Manage Timetable</h2>
+        <a href="{{ url_for('faculty_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+        <hr>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Add Timetable Entry</div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Department</label>
+                            <input type="text" name="department" class="form-control" required placeholder="e.g. CSE">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Year</label>
+                            <input type="number" name="year" class="form-control" required>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Section</label>
+                            <input type="text" name="section" class="form-control" required>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Day</label>
+                            <select name="day" class="form-select" required>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Period</label>
+                            <input type="number" name="period" class="form-control" required placeholder="1-8">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" name="subject" class="form-control" required>
+                        </div>
+                        <div class="col-md-12 d-flex justify-content-end mb-3">
+                            <button type="submit" class="btn btn-success">Add Entry</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <h4>My Timetable</h4>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Day</th>
+                        <th>Period</th>
+                        <th>Time</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tb in timetables %}
+                    <tr>
+                        <td>{{ tb.day }}</td>
+                        <td>{{ tb.period }}</td>
+                        <td>{{ tb.start_time.strftime('%H:%M') }} - {{ tb.end_time.strftime('%H:%M') }}</td>
+                        <td>{{ tb.department }} Yr{{ tb.year }}-{{ tb.section }}</td>
+                        <td>{{ tb.subject }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No timetable entries found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

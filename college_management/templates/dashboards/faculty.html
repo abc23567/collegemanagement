@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Faculty Advisor Dashboard</h2>
+        <hr>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">My Timetable</h5>
+                        <p class="card-text">View and manage assigned classes.</p>
+                        <a href="{{ url_for('faculty_timetable') }}" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">Student Reports</h5>
+                        <p class="card-text">View class attendance and marks.</p>
+                        <a href="{{ url_for('faculty_reports') }}" class="btn btn-secondary">Analytics</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">Send Notices</h5>
+                        <p class="card-text">Upload class-specific notices.</p>
+                        <a href="{{ url_for('create_notice') }}" class="btn btn-warning">Create Notice</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

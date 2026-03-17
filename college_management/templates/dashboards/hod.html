@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>HOD Dashboard</h2>
+        </div>
+        <hr>
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card bg-light shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Staff Allocation</h5>
+                        <p class="card-text small">Allocate staff to subjects.</p>
+                        <a href="{{ url_for('hod_allocations') }}" class="btn btn-sm btn-primary">Manage</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-light shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Publish Notices</h5>
+                        <p class="card-text small">Send high urgency notices.</p>
+                        <a href="{{ url_for('create_notice') }}" class="btn btn-sm btn-warning">Create</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-light shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Approvals</h5>
+                        <p class="card-text small">Approve marks & attendance.</p>
+                        <a href="{{ url_for('hod_approvals') }}" class="btn btn-sm btn-success">View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-light shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Parent Reports</h5>
+                        <p class="card-text small">Generate printable reports.</p>
+                        <a href="{{ url_for('hod_reports') }}" class="btn btn-sm btn-info text-white">Reports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-4">Departmental Metrics</h4>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <canvas id="performanceChart" width="400" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm d-flex justify-content-center align-items-center">
+                    <div class="card-body" style="width: 100%; max-width: 350px;">
+                        <canvas id="complianceChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const marksData = {{ marks_data | tojson | safe }} || [];
+    const deptLabels = {{ dept_labels | tojson | safe }} || [];
+    
+    if (document.getElementById('performanceChart')) {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: deptLabels,
+                datasets: [{
+                    label: 'Average Marks %',
+                    data: marksData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: { 
+                scales: { 
+                    y: { beginAtZero: true, max: 100, title: {display: true, text: 'Percentage (%)'} } 
+                },
+                plugins: {
+                    title: { display: true, text: 'Subject-wise Average Marks per Department' }
+                }
+            }
+        });
+    }
+
+    const complianceData = {{ comp_data | tojson | safe }} || [];
+    if (document.getElementById('complianceChart')) {
+        const ctx2 = document.getElementById('complianceChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Read', 'Unread'],
+                datasets: [{
+                    data: complianceData,
+                    backgroundColor: ['#198754', '#dc3545'],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', },
+                    title: { display: true, text: 'Global Notice Compliance Rate' }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

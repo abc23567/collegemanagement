@@ -1,0 +1,23 @@
+/* Custom Styles for AMS */
+body {
+    background-color: #f8f9fa;
+}
+
+.notice-high {
+    animation: blinker 1.5s linear infinite;
+    color: #dc3545; /* Bootstrap danger red */
+    font-weight: bold;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+.notice-medium {
+    color: #ffc107; /* Bootstrap warning yellow */
+    font-weight: bold;
+}
+
+.notice-normal {
+    color: #198754; /* Bootstrap success green */
+}

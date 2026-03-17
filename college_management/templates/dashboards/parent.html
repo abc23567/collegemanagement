@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Parent Dashboard</h2>
+        <hr>
+        
+        <div class="row mt-4">
+            <div class="col-md-7">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Child's Academic Report: {{ child.user.username if child else 'N/A' }}</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if child %}
+                            <a href="{{ url_for('hod_student_report', student_id=child.id) }}" class="btn btn-outline-primary mb-3">View Detailed Report Card</a>
+                            
+                            <h6>Recent Marks</h6>
+                            <table class="table table-sm table-bordered">
+                                <thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+                                <tbody>
+                                    {% for mark in marks[:3] %}
+                                    <tr><td>{{ mark.subject }}</td><td>{{ mark.marks_obtained }}/{{ mark.total_marks }}</td><td>{{ mark.grade }}</td></tr>
+                                    {% else %}
+                                    <tr><td colspan="3">No marks published yet.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p>No child profile linked.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">School Notices</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            {% for notice in notices %}
+                            <li class="list-group-item">
+                                <strong>{{ notice.title }}</strong><br>
+                                <small class="text-muted">{{ notice.timestamp.strftime('%Y-%m-%d') }}</small>
+                                <p class="mb-0 small">{{ notice.content[:50] }}...</p>
+                            </li>
+                            {% else %}
+                            <li class="list-group-item">No notices available.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
